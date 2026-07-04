@@ -1,0 +1,115 @@
+# Real-world example: a CMU student's Spring 2026 semester, covering 7
+# classes plus 3 extracurricular time-sinks. This is the config that
+# produced the numbers this project was built around -- copy it as a
+# starting point and swap in your own classes/keywords.
+
+date_range:
+  start: 2026-01-05
+  end: 2026-04-26
+
+excluded_periods:
+  - name: "Spring Break"
+    start: 2026-03-02
+    end: 2026-03-06
+  - name: "Spring Carnival"
+    start: 2026-04-09
+    end: 2026-04-11
+    weeks: 0.5
+
+categories:
+  academic:
+    - name: "18-100 Intro to ECE"
+      patterns:
+        - "\\bECE\\b"
+        - "Intro to ECE"
+        - "Adder\\s?Writeup"
+
+    - name: "15-122 Principles of Imperative Computation"
+      patterns:
+        - "Principles of Imperative Computation"
+        - "\\b122\\b"
+        - "15-?122"
+        - "Precepts 15122"
+        - "\\bCHECKIN 15122"
+        - "\\bC0VM\\b"
+        - "^Programming$"
+        - "\\bPG\\b"
+        - "\\bPP\\d*\\b"
+        - "^PP$"
+        - "122PP"
+        - "Finish PG"
+
+    - name: "21-127 Concepts of Mathematics"
+      patterns:
+        - "Concepts"
+        - "Koncepts"
+        - "\\b127\\b"
+
+    - name: "76-101 Interpretation and Argument"
+      patterns:
+        - "Interp\\s?&\\s?Arg"
+        - "76-?101"
+        - "Reading Journ"
+        - "Interp HW"
+        - "Read English blog"
+        - "Read Heller Article"
+        - "FYW PRESENTATION"
+        - "Research Proposal"
+        - "RESEARCH PROPOS"
+        - "CONTRIBUTION PAPER"
+        - "Task Analysis Research proposal"
+        - "INQUIRY PLAN"
+
+    - name: "82-282 Interpreting Global Texts & Cultures"
+      patterns:
+        - "Interpreting Global Texts"
+        - "GLOBAL TEXTS"
+        - "IGT"
+        - "Global\\s?[Tt]xts"
+        - "GBTNC"
+        - "GBTXTS"
+        - "^Discussion$"
+        - "Discussion Due"
+
+    - name: "98-244 StuCo Sign Language & Pop Music"
+      patterns:
+        - "Sign Language"
+        - "\\bASL\\b"
+
+    - name: "98-016 StuCo Genshin Theorycrafting"
+      patterns:
+        - "Genshin"
+
+  extracurricular:
+    - name: "Lunabotics"
+      patterns:
+        - "luna"
+        - "Mobility Weekly Meeting"
+        - "Mobility Meeting"
+        - "Mechanical Team Meeting"
+      subtract_excluded_periods: false  # team ramps up *during* breaks
+
+    - name: "SPIRIT Buggy"
+      patterns:
+        - "\\bbuggy\\b"
+        - "SPIRIT BUGGY"
+        - "\\bKru\\b"
+        - "STEVER BASEMENT"
+      subtract_excluded_periods: false  # raceday IS Carnival weekend
+
+    - name: "Hackathons"
+      patterns:
+        - "TartanHacks"
+        - "Tartan Hacks"
+        - "\\bAWAP\\b"
+      subtract_excluded_periods: false
+
+misc_time:
+  patterns:
+    - "Lock\\s*[.\\s]*[Ii]n"
+    - "^S\\s*T\\s*U\\s*D\\s*Y$"
+    - "^Study"
+    - "study sesh"
+    - "^stdy$"
+    - "Cheat Sheet"
+  distribute_to: academic

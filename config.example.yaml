@@ -1,0 +1,57 @@
+# ics-time-tracker configuration
+#
+# Point this at your own classes/activities. Patterns are regular
+# expressions matched case-insensitively against each calendar event's
+# SUMMARY (title). Within a category, ANY pattern matching is enough.
+# Across categories, the FIRST one (in the order listed below) that
+# matches wins -- so put specific patterns before broad/greedy ones.
+
+date_range:
+  start: 2026-01-05
+  end: 2026-04-26
+
+# Multi-day periods to exclude from the "hours per week" denominator, for
+# any category that opts in via `subtract_excluded_periods: true`.
+# `weeks` is optional -- omit it and it's computed as (days_in_period / 7).
+excluded_periods:
+  - name: "Spring Break"
+    start: 2026-03-02
+    end: 2026-03-06
+  - name: "Spring Carnival"
+    start: 2026-04-09
+    end: 2026-04-11
+    weeks: 0.5   # ~2 no-class days, not a full week
+
+categories:
+  # Group name ("academic", "extracurricular", ...) is just a label used
+  # to organize the report -- call it whatever you want, or add more groups.
+  academic:
+    - name: "15-122 Principles of Imperative Computation"
+      patterns:
+        - "Principles of Imperative Computation"
+        - "\\b122\\b"
+        - "15-?122"
+      # subtract_excluded_periods defaults to true for the "academic" group
+
+    - name: "21-127 Concepts of Mathematics"
+      patterns:
+        - "Concepts"
+        - "\\b127\\b"
+
+  extracurricular:
+    - name: "Robotics Club"
+      patterns:
+        - "robotics"
+      # Clubs and projects often keep going through breaks, so don't
+      # penalize their hrs/week average for weeks you weren't in class.
+      subtract_excluded_periods: false
+
+# Optional: sweep up generic "study"/"lock in" events that don't name a
+# specific class, and spread those hours across a group proportional to
+# each category's already-labeled total.
+misc_time:
+  patterns:
+    - "Lock\\s*[.\\s]*[Ii]n"
+    - "^Study"
+    - "study sesh"
+  distribute_to: academic
