@@ -13,3 +13,4 @@ dist/
 !tests/fixtures/*.ics
 report.md
 report.csv
+my_config.yaml
