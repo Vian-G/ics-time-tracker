@@ -197,4 +197,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MITNC-1.1](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE) (MIT + No Capture) — see [LICENSE](LICENSE).
